@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Adventure · Curso de inglés para niños 5–15 años</title>
+<style>
+  :root{
+    --bg:#0f1226;
+    --bg2:#151a35;
+    --card:#1c2242;
+    --card2:#232a4f;
+    --ink:#f4f6ff;
+    --muted:#9aa3c7;
+    --line:#2e3663;
+    --accent:#845ef7;
+    --accent2:#5c7cfa;
+    --ok:#37b24d;
+    --okbg:#173d24;
+    --bad:#f03e3e;
+    --badbg:#40171b;
+    --gold:#ffd43b;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --font:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:
+      radial-gradient(1100px 600px at 12% -8%, rgba(132,94,247,.28), transparent 60%),
+      radial-gradient(900px 500px at 92% 0%, rgba(92,124,250,.22), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.55;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 70px}
+
+  /* ---------- HEADER ---------- */
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;margin-bottom:18px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--accent),var(--accent2));
+    font-size:24px;box-shadow:0 8px 20px rgba(132,94,247,.4);
+  }
+  .brand h1{font-size:19px;margin:0;letter-spacing:.3px}
+  .brand p{margin:0;font-size:12.5px;color:var(--muted)}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:9px 14px;border-radius:12px;cursor:pointer;font-size:13.5px;
+    font-family:inherit;font-weight:600;transition:.15s;display:inline-flex;
+    align-items:center;gap:7px;
+  }
+  .btn:hover{background:var(--card2);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(145deg,var(--accent),var(--accent2));border-color:transparent}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* ---------- SCREENS ---------- */
+  .screen{display:none;animation:fade .35s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- HOME ---------- */
+  .hero{
+    background:linear-gradient(150deg,rgba(132,94,247,.22),rgba(92,124,250,.10));
+    border:1px solid var(--line);border-radius:24px;padding:34px 28px;
+    text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -60px -80px auto;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(255,212,59,.22),transparent 70%);
+  }
+  .hero h2{font-size:clamp(24px,4.4vw,36px);margin:6px 0 8px}
+  .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px;font-size:15px}
+  .hero .flagline{font-size:30px;letter-spacing:6px;margin-bottom:6px}
+
+  .ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-top:26px}
+  .age-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 16px;cursor:pointer;text-align:left;transition:.18s;position:relative;
+    overflow:hidden;
+  }
+  .age-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 26px rgba(132,94,247,.25)}
+  .age-card .emoji{font-size:30px}
+  .age-card h3{margin:8px 0 2px;font-size:17px}
+  .age-card .sub{font-size:12.5px;color:var(--muted);min-height:34px}
+  .age-card .bar{
+    height:7px;border-radius:99px;background:#0d1128;margin-top:12px;overflow:hidden;
+  }
+  .age-card .bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.4s}
+  .age-card .pct{font-size:11.5px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+  .age-card.locked{opacity:.55;cursor:not-allowed}
+  .age-card.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+  .badge-lock{position:absolute;top:12px;right:12px;font-size:16px}
+
+  .info-strip{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px;
+  }
+  .info-strip div{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    font-size:13px;color:var(--muted)
+  }
+  .info-strip b{color:var(--ink);display:block;font-size:14px;margin-bottom:3px}
+
+  /* ---------- ZONE MAP ---------- */
+  .level-head{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px 20px;margin-bottom:18px;
+  }
+  .level-head .big{font-size:38px}
+  .level-head h2{margin:0;font-size:21px}
+  .level-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .level-head .spacer{flex:1}
+  .ring{
+    --p:0;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--accent) calc(var(--p)*1%), #0d1128 0);
+    position:relative;flex:0 0 auto;
+  }
+  .ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+  .ring b{position:relative;font-size:14px}
+
+  .zone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .zone-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px;cursor:pointer;transition:.18s;position:relative;overflow:hidden;
+  }
+  .zone-card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--zc,var(--accent));
+  }
+  .zone-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35);border-color:var(--zc,var(--accent))}
+  .zone-card .zicon{font-size:32px}
+  .zone-card h3{margin:8px 0 1px;font-size:17.5px}
+  .zone-card .en{color:var(--muted);font-size:12.5px;font-style:italic}
+  .zone-card .steps{display:flex;gap:6px;margin-top:12px}
+  .step-dot{
+    flex:1;height:8px;border-radius:99px;background:#0d1128;position:relative;overflow:hidden
+  }
+  .step-dot.done{background:var(--ok)}
+  .zone-card .status{font-size:12px;color:var(--muted);margin-top:9px;display:flex;justify-content:space-between}
+  .zone-card .lock{position:absolute;top:16px;right:16px;font-size:18px;opacity:.9}
+  .zone-card.locked{opacity:.6;cursor:not-allowed}
+  .zone-card.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+  /* ---------- LESSON ---------- */
+  .lesson-top{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px
+  }
+  .lesson-top h2{margin:0;font-size:20px;flex:1}
+  .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:14px;flex-wrap:wrap}
+  .tab{
+    border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;
+    font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.15s
+  }
+  .tab.active{background:linear-gradient(145deg,var(--accent),var(--accent2));color:#fff}
+  .tab:disabled{opacity:.4;cursor:not-allowed}
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:22px;box-shadow:var(--shadow)
+  }
+  .panel h3{margin:0 0 4px;font-size:17px}
+  .panel .hint{color:var(--muted);font-size:13px;margin:0 0 18px}
+
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .vocab{
+    background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;
+    text-align:center;position:relative;transition:.16s
+  }
+  .vocab:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .vocab .v-emoji{font-size:30px;line-height:1}
+  .vocab .v-en{font-size:16px;font-weight:800;margin-top:6px;letter-spacing:.3px}
+  .vocab .v-es{font-size:12.5px;color:var(--muted)}
+  .vocab .v-fon{font-size:12px;color:var(--gold);margin-top:4px;font-style:italic}
+  .spk{
+    border:0;background:rgba(132,94,247,.18);color:var(--ink);width:34px;height:34px;
+    border-radius:50%;cursor:pointer;font-size:15px;margin-top:8px;transition:.15s
+  }
+  .spk:hover{background:var(--accent);transform:scale(1.08)}
+  .spk:active{transform:scale(.94)}
+  .speaking{outline:2px solid var(--gold);animation:pulse .9s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,212,59,.14)}}
+
+  /* Pron panel */
+  .pron-list{display:grid;gap:12px}
+  .pron-card{
+    background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+    display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap
+  }
+  .pron-card .p-emoji{font-size:32px}
+  .pron-card .p-body{flex:1;min-width:190px}
+  .pron-card .p-en{font-size:19px;font-weight:800}
+  .pron-card .p-es{font-size:13px;color:var(--muted)}
+  .pron-card .p-fon{
+    display:inline-block;margin-top:8px;background:rgba(255,212,59,.12);color:var(--gold);
+    border:1px dashed rgba(255,212,59,.45);padding:4px 11px;border-radius:99px;font-size:13.5px;
+    font-weight:700;font-style:italic
+  }
+  .pron-card .p-tip{font-size:12.5px;color:var(--muted);margin-top:8px;max-width:420px}
+  .pron-actions{display:flex;gap:8px;align-items:center}
+
+  .slow-btn{font-size:12.5px;padding:7px 12px}
+
+  /* ---------- EXERCISES ---------- */
+  .qbox{margin-top:6px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+  .qprogress{font-size:13px;color:var(--muted)}
+  .qbar{height:8px;background:#0d1128;border-radius:99px;overflow:hidden;flex:1;min-width:120px;margin-left:14px}
+  .qbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.3s}
+  .qtext{font-size:19px;font-weight:700;margin:8px 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--ink);
+    padding:14px 16px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;
+    transition:.14s;display:flex;align-items:center;gap:12px
+  }
+  .opt:hover{border-color:var(--accent);transform:translateX(3px)}
+  .opt .key{
+    width:26px;height:26px;border-radius:8px;background:#0d1128;display:grid;place-items:center;
+    font-size:12.5px;font-weight:800;flex:0 0 auto
+  }
+  .opt.correct{background:var(--okbg);border-color:var(--ok)}
+  .opt.correct .key{background:var(--ok)}
+  .opt.wrong{background:var(--badbg);border-color:var(--bad)}
+  .opt.wrong .key{background:var(--bad)}
+  .opt:disabled{cursor:default;transform:none}
+  .feedback{margin-top:14px;font-size:14px;font-weight:600;min-height:22px}
+  .feedback.ok{color:#69db7c}
+  .feedback.bad{color:#ff8787}
+
+  /* writing */
+  .wcard{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+  .wcard .wtask{font-size:15.5px;font-weight:700;margin-bottom:10px}
+  .wrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .winput{
+    flex:1;min-width:170px;background:#0d1128;border:1px solid var(--line);color:var(--ink);
+    padding:12px 14px;border-radius:12px;font-family:inherit;font-size:15px;outline:none
+  }
+  .winput:focus{border-color:var(--accent)}
+  .winput.ok{border-color:var(--ok)}
+  .winput.bad{border-color:var(--bad)}
+  .whint{font-size:12px;color:var(--muted);margin-top:7px}
+  .wres{font-size:13.5px;font-weight:700;margin-top:8px}
+  .wres.ok{color:#69db7c}
+  .wres.bad{color:#ff8787}
+
+  /* ---------- RESULTS ---------- */
+  .result{
+    text-align:center;padding:26px 18px
+  }
+  .result .big-emoji{font-size:62px}
+  .result h2{margin:8px 0 6px;font-size:26px}
+  .result p{color:var(--muted);margin:0 auto 20px;max-width:460px}
+  .score-big{
+    font-size:52px;font-weight:900;letter-spacing:-1px;
+    background:linear-gradient(145deg,var(--gold),#ff922b);-webkit-background-clip:text;
+    background-clip:text;color:transparent;line-height:1
+  }
+  .result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);
+    background:#11162e;border:1px solid var(--line);color:var(--ink);
+    padding:13px 20px;border-radius:14px;box-shadow:var(--shadow);font-size:14px;
+    opacity:0;transition:.3s;z-index:99;max-width:90vw;text-align:center
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast.ok{border-color:var(--ok)}
+  .toast.bad{border-color:var(--bad)}
+
+  .confetti{
+    position:fixed;top:-12px;width:10px;height:14px;z-index:98;pointer-events:none;
+    animation:fall linear forwards
+  }
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.15}}
+
+  .backlink{
+    background:none;border:0;color:var(--muted);cursor:pointer;font-family:inherit;
+    font-size:13.5px;padding:6px 0;margin-bottom:8px
+  }
+  .backlink:hover{color:var(--ink)}
+
+  @media(max-width:560px){
+    .wrap{padding:16px 12px 60px}
+    .panel{padding:16px}
+    .lesson-top h2{font-size:17px;width:100%}
+    .hero{padding:24px 16px}
+    .qtext{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🌎</div>
+      <div>
+        <h1>English Adventure</h1>
+        <p>Curso de inglés para niños · 5 a 15 años</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnSound">🔊 Audio: activado</button>
+      <button class="btn ghost" id="btnReset">↺ Reiniciar</button>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="hero">
+      <div class="flagline">🇬🇧 🇪🇸</div>
+      <h2>Aprende inglés jugando</h2>
+      <p>Elige tu edad y viaja por 6 mundos: Casa, Escuela, Desayuno, Juegos, Tienda y Parque.
+         Escucha la pronunciación, aprende el vocabulario en inglés y español, y aprueba el examen
+         para desbloquear el siguiente nivel.</p>
+    </div>
+
+    <div class="ages" id="ageList"></div>
+
+    <div class="info-strip">
+      <div><b>🔊 Pronunciación real</b>Escucha cada palabra con voz nativa y su escritura fonética en español.</div>
+      <div><b>🔒 Niveles con bloqueo</b>No puedes pasar al siguiente mundo si no apruebas el examen.</div>
+      <div><b>📝 Oral y escrito</b>Vocabulario, pronunciación, preguntas y ejercicios de escritura.</div>
+      <div><b>💾 Progreso guardado</b>Tu avance se guarda en este dispositivo automáticamente.</div>
+    </div>
+  </section>
+
+  <!-- ============ ZONE MAP ============ -->
+  <section id="screen-map" class="screen">
+    <button class="backlink" id="mapBack">← Volver a niveles</button>
+    <div class="level-head">
+      <div class="big" id="mapEmoji">🏠</div>
+      <div>
+        <h2 id="mapTitle">Nivel</h2>
+        <p id="mapSub">Subtítulo</p>
+      </div>
+      <div class="spacer"></div>
+      <div class="ring" id="mapRing"><b>0%</b></div>
+    </div>
+    <div class="zone-grid" id="zoneGrid"></div>
+  </section>
+
+  <!-- ============ LESSON ============ -->
+  <section id="screen-lesson" class="screen">
+    <button class="backlink" id="lessonBack">← Volver a los mundos</button>
+    <div class="lesson-top">
+      <h2 id="lessonTitle">Zona</h2>
+      <div class="tabs" id="lessonTabs">
+        <button class="tab active" data-step="vocab">1 · Vocabulario</button>
+        <button class="tab" data-step="pron">2 · Pronunciación</button>
+        <button class="tab" data-step="write">3 · Escritura</button>
+        <button class="tab" data-step="exam">4 · Examen</button>
+      </div>
+    </div>
+    <div class="panel" id="lessonPanel"></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+/* ============================================================
+   ENGLISH ADVENTURE — Motor de la aplicación
+   ============================================================ */
+(function(){
+  "use strict";
+
+  const STORE_KEY = "englishAdventure.v1";
+
+  /* ---------- Estado / Progreso ---------- */
+  // progress[ageId][zoneId] = { vocab:true, pron:true, write:true, exam:true }
+  let state = load();
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORE_KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){}
+    return { progress:{}, sound:true };
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function zoneProgress(ageId, zoneId){
+    return (state.progress[ageId] && state.progress[ageId][zoneId]) || {};
+  }
+  function setStep(ageId, zoneId, step){
+    state.progress[ageId] = state.progress[ageId] || {};
+    state.progress[ageId][zoneId] = state.progress[ageId][zoneId] || {};
+    state.progress[ageId][zoneId][step] = true;
+    save();
+  }
+  function zoneDone(ageId, zone){
+    const p = zoneProgress(ageId, zone.id);
+    return !!(p.vocab && p.pron && p.write && p.exam);
+  }
+  function ageStats(age){
+    let done = 0;
+    age.zones.forEach(z => { if(zoneDone(age.id, z)) done++; });
+    return { done, total: age.zones.length, pct: Math.round(done/age.zones.length*100) };
+  }
+  // Regla de bloqueo: la primera zona siempre abierta; las demás requieren
+  // que la zona ANTERIOR esté completada (examen aprobado).
+  function zoneUnlocked(age, index){
+    if(index === 0) return true;
+    return zoneDone(age.id, age.zones[index-1]);
+  }
+  // Regla de bloqueo entre edades: se abre la siguiente edad si se completó
+  // al menos el 70% de zonas de la edad anterior.
+  function ageUnlocked(ageIndex){
+    if(ageIndex === 0) return true;
+    const prev = COURSE.ages[ageIndex-1];
+    return ageStats(prev).pct >= 70;
+  }
+
+  /* ---------- Utilidades DOM ---------- */
+  const $ = s => document.querySelector(s);
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(html != null) n.innerHTML = html;
+    return n;
+  };
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  /* ---------- Audio (TTS + respaldo fonético) ---------- */
+  let voices = [];
+  function loadVoices(){
+    if(!("speechSynthesis" in window)) return;
+    voices = window.speechSynthesis.getVoices() || [];
+  }
+  if("speechSynthesis" in window){
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  function pickVoice(){
+    if(!voices.length) loadVoices();
+    const prefer = ["en-GB","en-US","en-AU","en"];
+    for(const lang of prefer){
+      const v = voices.find(x => (x.lang||"").toLowerCase().startsWith(lang.toLowerCase()));
+      if(v) return v;
+    }
+    return null;
+  }
+  function speak(text, {slow=false, onDone=null, btn=null}={}){
+    if(!state.sound){ if(onDone) onDone(); return; }
+    if(!("speechSynthesis" in window)){
+      toast("Tu navegador no permite audio. Lee la pronunciación escrita 🔊", "bad");
+      if(onDone) onDone();
+      return;
+    }
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice();
+      if(v) u.voice = v;
+      u.lang = (v && v.lang) || "en-GB";
+      u.rate = slow ? 0.62 : 0.9;
+      u.pitch = 1.03;
+      if(btn){ btn.classList.add("speaking"); }
+      u.onend = () => { if(btn) btn.classList.remove("speaking"); if(onDone) onDone(); };
+      u.onerror = () => { if(btn) btn.classList.remove("speaking"); if(onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    }catch(e){
+      if(btn) btn.classList.remove("speaking");
+      if(onDone) onDone();
+    }
+  }
+  function makeSpeakBtn(text, opts={}){
+    const b = el("button","spk","🔊");
+    b.title = "Escuchar pronunciación";
+    b.addEventListener("click", e => { e.stopPropagation(); speak(text, {btn:b, ...opts}); });
+    return b;
+  }
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(msg, kind){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.className = "toast show" + (kind ? " "+kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = "toast"; }, 2600);
+  }
+  function confetti(){
+    const colors = ["#845ef7","#5c7cfa","#ffd43b","#37b24d","#ff6b9d","#ff922b"];
+    for(let i=0;i<34;i++){
+      const c = el("div","confetti");
+      c.style.left = Math.random()*100 + "vw";
+      c.style.background = colors[i%colors.length];
+      c.style.animationDuration = (1.6 + Math.random()*1.4) + "s";
+      c.style.animationDelay = (Math.random()*.4) + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3400);
+    }
+  }
+
+  /* ---------- Navegación ---------- */
+  function show(id){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const s = document.getElementById(id);
+    if(s) s.classList.add("active");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  /* ============================================================
+     HOME
+     ============================================================ */
+  function renderHome(){
+    const list = $("#ageList");
+    list.innerHTML = "";
+    COURSE.ages.forEach((age, i) => {
+      const st = ageStats(age);
+      const unlocked = ageUnlocked(i);
+      const card = el("div","age-card" + (unlocked ? "" : " locked"));
+      card.innerHTML = `
+        ${unlocked ? "" : '<span class="badge-lock">🔒</span>'}
+        <div class="emoji">${age.icon}</div>
+        <h3>${age.age} años</h3>
+        <div class="sub">${esc(age.title)} · ${esc(age.subtitle)}</div>
+        <div class="bar"><span style="width:${st.pct}%;background:linear-gradient(90deg,${age.color},#5c7cfa)"></span></div>
+        <div class="pct"><span>${st.done}/${st.total} mundos</span><span>${st.pct}%</span></div>
+      `;
+      if(unlocked){
+        card.addEventListener("click", () => openMap(age.id));
+      }else{
+        card.addEventListener("click", () => {
+          toast("Completa el 70% del nivel anterior para desbloquear 🔒", "bad");
+        });
+      }
+      list.appendChild(card);
+    });
+  }
+
+  /* ============================================================
+     MAPA DE ZONAS
+     ============================================================ */
+  let currentAge = null;
+
+  function openMap(ageId){
+    const age = COURSE.ages.find(a => a.id === ageId);
+    if(!age) return;
+    currentAge = age;
+    const st = ageStats(age);
+    $("#mapEmoji").textContent = age.icon;
+    $("#mapTitle").textContent = `${age.age} años · ${age.title}`;
+    $("#mapSub").textContent = age.subtitle;
+    const ring = $("#mapRing");
+    ring.style.setProperty("--p", st.pct);
+    ring.querySelector("b").textContent = st.pct + "%";
+
+    const grid = $("#zoneGrid");
+    grid.innerHTML = "";
+    age.zones.forEach((zone, idx) => {
+      const unlocked = zoneUnlocked(age, idx);
+      const p = zoneProgress(age.id, zone.id);
+      const doneCount = ["vocab","pron","write","exam"].filter(k => p[k]).length;
+      const card = el("div","zone-card" + (unlocked ? "" : " locked"));
+      card.style.setProperty("--zc", zone.color);
+      const dots = ["vocab","pron","write","exam"].map(k =>
+        `<div class="step-dot${p[k] ? " done" : ""}"></div>`).join("");
+      let statusTxt = "Empezar";
+      if(doneCount === 4) statusTxt = "✅ Completado";
+      else if(doneCount > 0) statusTxt = "Continuar";
+      card.innerHTML = `
+        ${unlocked ? "" : '<span class="lock">🔒</span>'}
+        <div class="zicon">${zone.icon}</div>
+        <h3>${esc(zone.name)}</h3>
+        <div class="en">${esc(zone.nameEn)}</div>
+        <div class="steps">${dots}</div>
+        <div class="status"><span>${statusTxt}</span><span>${doneCount}/4</span></div>
+      `;
+      if(unlocked){
+        card.addEventListener("click", () => openLesson(age.id, zone.id));
+      }else{
+        card.addEventListener("click", () => toast("Termina y aprueba el mundo anterior 🔒","bad"));
+      }
+      grid.appendChild(card);
+    });
+    show("screen-map");
+  }
+
+  /* ============================================================
+     LECCIÓN
+     ============================================================ */
+  let currentZone = null;
+  let currentStep = "vocab";
+
+  function openLesson(ageId, zoneId, step){
+    const age = COURSE.ages.find(a => a.id === ageId);
+    const zone = age.zones.find(z => z.id === zoneId);
+    currentAge = age; currentZone = zone;
+    $("#lessonTitle").textContent = `${zone.icon} ${zone.name} · ${zone.nameEn}`;
+    setStepActive(step || "vocab");
+    show("screen-lesson");
+  }
+
+  function setStepActive(step){
+    currentStep = step;
+    document.querySelectorAll("#lessonTabs .tab").forEach(t => {
+      t.classList.toggle("active", t.dataset.step === step);
+    });
+    renderStep(step);
+  }
+
+  $("#lessonTabs").addEventListener("click", e => {
+    const t = e.target.closest(".tab");
+    if(!t || t.disabled) return;
+    // Bloqueo dentro de la zona: examen solo si las 3 etapas previas están hechas
+    if(t.dataset.step === "exam"){
+      const p = zoneProgress(currentAge.id, currentZone.id);
+      if(!(p.vocab && p.pron && p.write)){
+        toast("Completa vocabulario, pronunciación y escritura antes del examen 🔒","bad");
+        return;
+      }
+    }
+    setStepActive(t.dataset.step);
+  });
+
+  function renderStep(step){
+    const panel = $("#lessonPanel");
+    panel.innerHTML = "";
+    if(step === "vocab") renderVocab(panel);
+    else if(step === "pron") renderPron(panel);
+    else if(step === "write") renderWrite(panel);
+    else if(step === "exam") renderExam(panel);
+  }
+
+  /* ---------- PASO 1: VOCABULARIO ---------- */
+  function renderVocab(panel){
+    panel.appendChild(el("h3",null,"📚 Vocabulario"));
+    panel.appendChild(el("p","hint", esc(currentZone.intro) + " Toca 🔊 para escuchar cada palabra."));
+
+    const grid = el("div","vocab-grid");
+    currentZone.vocab.forEach(v => {
+      const card = el("div","vocab");
+      card.innerHTML = `
+        <div class="v-emoji">${v.emoji||"🔤"}</div>
+        <div class="v-en">${esc(v.en)}</div>
+        <div class="v-es">${esc(v.es)}</div>
+        <div class="v-fon">/ ${esc(v.fon)} /</div>
+      `;
+      card.appendChild(makeSpeakBtn(v.en));
+      grid.appendChild(card);
+    });
+    panel.appendChild(grid);
+
+    const done = el("div", "result-actions");
+    const b = el("button","btn primary","Ya escuché todo → Pronunciación ▶");
+    b.addEventListener("click", () => {
+      setStep(currentAge.id, currentZone.id, "vocab");
+      setStepActive("pron");
+    });
+    done.appendChild(b);
+    panel.appendChild(done);
+  }
+
+  /* ---------- PASO 2: PRONUNCIACIÓN ---------- */
+  function renderPron(panel){
+    panel.appendChild(el("h3",null,"🗣️ Pronunciación"));
+    panel.appendChild(el("p","hint","Escucha la palabra, luego escúchala lenta. Repite en voz alta."));
+
+    const list = el("div","pron-list");
+    currentZone.pron.forEach(p => {
+      const card = el("div","pron-card");
+      const body = el("div","p-body");
+      body.innerHTML = `
+        <div class="p-en">${esc(p.en)}</div>
+        <div class="p-es">${esc(p.es)}</div>
+        <span class="p-fon">Se dice: ${esc(p.fon)}</span>
+        <div class="p-tip">💡 ${esc(p.tip||"")}</div>
+      `;
+      const actions = el("div","pron-actions");
+      const normal = makeSpeakBtn(p.en);
+      const slow = el("button","btn slow-btn","🐢 Lento");
+      slow.addEventListener("click", () => speak(p.en,{slow:true,btn:slow}));
+      actions.appendChild(normal);
+      actions.appendChild(slow);
+      card.appendChild(el("div","p-emoji", p.emoji||"🔊"));
+      card.appendChild(body);
+      card.appendChild(actions);
+      list.appendChild(card);
+    });
+    panel.appendChild(list);
+
+    const done = el("div","result-actions");
+    const b = el("button","btn primary","Practiqué → Escritura ▶");
+    b.addEventListener("click", () => {
+      setStep(currentAge.id, currentZone.id, "pron");
+      setStepActive("write");
+    });
+    done.appendChild(b);
+    panel.appendChild(done);
+  }
+
+  /* ---------- PASO 3: ESCRITURA ---------- */
+  function renderWrite(panel){
+    panel.appendChild(el("h3",null,"✍️ Escritura"));
+    panel.appendChild(el("p","hint","Escribe la palabra en inglés. Revisa cada respuesta."));
+
+    const cards = currentZone.writing || [];
+    let correctCount = 0;
+
+    cards.forEach((w, i) => {
+      const card = el("div","wcard");
+      card.innerHTML = `<div class="wtask">${i+1}. ${esc(w.task)}</div>`;
+      const row = el("div","wrow");
+      const input = el("input","winput");
+      input.type = "text";
+      input.placeholder = "Escribe en inglés…";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      const check = el("button","btn","Revisar");
+      const res = el("div","wres");
+      row.appendChild(input);
+      row.appendChild(check);
+      card.appendChild(row);
+      card.appendChild(el("div","whint","💡 Pista: " + esc(w.hint||"")));
+      card.appendChild(res);
+
+      let solved = false;
+      const verify = () => {
+        const val = input.value.trim().toLowerCase().replace(/\s+/g," ");
+        const ok = w.answer.some(a => a.toLowerCase() === val);
+        if(ok){
+          if(!solved){ solved = true; correctCount++; }
+          input.classList.add("ok"); input.classList.remove("bad");
+          res.className = "wres ok"; res.textContent = "✅ ¡Correcto!";
+          speak(w.answer[0]);
+          maybeFinishWrite();
+        }else{
+          input.classList.add("bad"); input.classList.remove("ok");
+          res.className = "wres bad";
+          res.textContent = "❌ Inténtalo otra vez.";
+        }
+      };
+      check.addEventListener("click", verify);
+      input.addEventListener("keydown", e => { if(e.key === "Enter") verify(); });
+
+      cards[i]._verify = verify;
+      panel.appendChild(card);
+    });
+
+    const bar = el("div","result-actions");
+    const b = el("button","btn primary","Terminar escritura → Examen ▶");
+    b.addEventListener("click", () => {
+      if(correctCount < cards.length){
+        toast(`Te faltan ${cards.length-correctCount} palabra(s) por escribir bien ✍️`,"bad");
+        return;
+      }
+      setStep(currentAge.id, currentZone.id, "write");
+      setStepActive("exam");
+    });
+    bar.appendChild(b);
+    panel.appendChild(bar);
+
+    function maybeFinishWrite(){
+      if(correctCount >= cards.length){
+        toast("¡Escritura completada! Ya puedes hacer el examen ✅","ok");
+      }
+    }
+  }
+
+  /* ---------- PASO 4: EXAMEN ---------- */
+  function renderExam(panel){
+    const quiz = currentZone.quiz || [];
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+
+    panel.appendChild(el("h3",null,"📝 Examen del mundo"));
+    panel.appendChild(el("p","hint",`Necesitas ${PASS_SCORE.quiz} de ${quiz.length} respuestas correctas para desbloquear el siguiente mundo.`));
+
+    const head = el("div","qhead");
+    const counter = el("div","qprogress");
+    const barWrap = el("div","qbar");
+    const barFill = el("span");
+    barWrap.appendChild(barFill);
+    head.appendChild(counter);
+    head.appendChild(barWrap);
+    panel.appendChild(head);
+
+    const qbox = el("div","qbox");
+    panel.appendChild(qbox);
+
+    function draw(){
+      answered = false;
+      counter.textContent = `Pregunta ${idx+1} de ${quiz.length}`;
+      barFill.style.width = (idx/quiz.length*100) + "%";
+      qbox.innerHTML = "";
+      const q = quiz[idx];
+      qbox.appendChild(el("div","qtext", esc(q.q)));
+      const opts = el("div","opts");
+      q.opts.forEach((o, i) => {
+        const b = el("button","opt");
+        b.innerHTML = `<span class="key">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span>`;
+        b.addEventListener("click", () => choose(i, b, opts));
+        opts.appendChild(b);
+      });
+      qbox.appendChild(opts);
+      const fb = el("div","feedback");
+      fb.id = "fb";
+      qbox.appendChild(fb);
+    }
+
+    function choose(i, btn, optsWrap){
+      if(answered) return;
+      answered = true;
+      const q = quiz[idx];
+      const all = optsWrap.querySelectorAll(".opt");
+      all.forEach(b => b.disabled = true);
+      const fb = qbox.querySelector("#fb");
+      if(i === q.a){
+        score++;
+        btn.classList.add("correct");
+        fb.className = "feedback ok"; fb.textContent = "✅ ¡Correcto!";
+        speak(q.opts[q.a]);
+      }else{
+        btn.classList.add("wrong");
+        all[q.a].classList.add("correct");
+        fb.className = "feedback bad"; fb.textContent = "❌ La respuesta correcta es: " + q.opts[q.a];
+      }
+      setTimeout(() => {
+        idx++;
+        if(idx < quiz.length){ draw(); }
+        else { finish(); }
+      }, 1150);
+    }
+
+    function finish(){
+      barFill.style.width = "100%";
+      qbox.innerHTML = "";
+      const passed = score >= PASS_SCORE.quiz;
+      const res = el("div","result");
+      res.innerHTML = `
+        <div class="big-emoji">${passed ? "🎉" : "😅"}</div>
+        <div class="score-big">${score}/${quiz.length}</div>
+        <h2>${passed ? "¡Examen aprobado!" : "Casi lo logras"}</h2>
+        <p>${passed
+          ? "Has desbloqueado el siguiente mundo. ¡Sigue así!"
+          : `Necesitas ${PASS_SCORE.quiz} aciertos. Repasa el vocabulario y vuelve a intentarlo.`}</p>
+      `;
+      const acts = el("div","result-actions");
+      if(passed){
+        setStep(currentAge.id, currentZone.id, "exam");
+        const next = el("button","btn primary","Siguiente mundo →");
+        next.addEventListener("click", () => {
+          const i = currentAge.zones.findIndex(z => z.id === currentZone.id);
+          const nz = currentAge.zones[i+1];
+          if(nz){ openLesson(currentAge.id, nz.id); }
+          else {
+            toast("¡Completaste todos los mundos de este nivel! 🏆","ok");
+            openMap(currentAge.id);
+          }
+        });
+        acts.appendChild(next);
+        confetti();
+      }else{
+        const retry = el("button","btn primary","🔁 Repetir examen");
+        retry.addEventListener("click", () => renderExam(panel));
+        acts.appendChild(retry);
+      }
+      const back = el("button","btn","Volver a los mundos");
+      back.addEventListener("click", () => openMap(currentAge.id));
+      acts.appendChild(back);
+      res.appendChild(acts);
+      qbox.appendChild(res);
+      // refrescar mapa al volver
+      renderHome();
+    }
+
+    draw();
+  }
+
+  /* ============================================================
+     EVENTOS GLOBALES
+     ============================================================ */
+  $("#mapBack").addEventListener("click", () => { renderHome(); show("screen-home"); });
+  $("#lessonBack").addEventListener("click", () => openMap(currentAge.id));
+
+  $("#btnSound").addEventListener("click", () => {
+    state.sound = !state.sound; save();
+    $("#btnSound").textContent = state.sound ? "🔊 Audio: activado" : "🔇 Audio: silenciado";
+    if(!state.sound && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    toast(state.sound ? "Audio activado" : "Audio silenciado");
+  });
+
+  $("#btnReset").addEventListener("click", () => {
+    if(confirm("¿Borrar todo tu progreso y empezar de nuevo?")){
+      state = { progress:{}, sound:true };
+      save(); renderHome(); show("screen-home");
+      $("#btnSound").textContent = "🔊 Audio: activado";
+      toast("Progreso reiniciado");
+    }
+  });
+
+  /* ---------- Init ---------- */
+  $("#btnSound").textContent = state.sound ? "🔊 Audio: activado" : "🔇 Audio: silenciado";
+  renderHome();
+
+  // Si el navegador bloquea el audio hasta la 1ª interacción, "calentamos" la voz
+  document.addEventListener("click", function warm(){
+    if("speechSynthesis" in window){
+      try{ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }catch(e){}
+    }
+    document.removeEventListener("click", warm);
+  }, {once:true});
+
+})();
+</script>
+</body>
+</html>

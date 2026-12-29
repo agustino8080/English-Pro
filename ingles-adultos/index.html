@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Pro · Curso de inglés para adultos (A1–C1)</title>
+<style>
+  :root{
+    --bg:#0b0d16;
+    --bg2:#10131f;
+    --card:#161a28;
+    --card2:#1d2233;
+    --card3:#232a3d;
+    --ink:#f2f4f8;
+    --muted:#8e97ad;
+    --line:#2a3145;
+    --accent:#5c7cfa;
+    --accent2:#7048e8;
+    --ok:#2f9e44;
+    --okbg:#122e1a;
+    --bad:#e03131;
+    --badbg:#331215;
+    --gold:#fcc419;
+    --radius:16px;
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+    --font:'Inter','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);color:var(--ink);min-height:100vh;line-height:1.55;
+    background:
+      radial-gradient(1200px 700px at 8% -10%,rgba(112,72,232,.22),transparent 60%),
+      radial-gradient(900px 600px at 95% 0%,rgba(92,124,250,.16),transparent 55%),
+      var(--bg);
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 18px 80px}
+
+  /* HEADER */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;
+    background:linear-gradient(145deg,var(--accent2),var(--accent));box-shadow:0 8px 22px rgba(112,72,232,.45)
+  }
+  .brand h1{font-size:18px;margin:0;letter-spacing:.2px}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;
+    border-radius:11px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;
+    transition:.15s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap
+  }
+  .btn:hover{background:var(--card2);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(145deg,var(--accent2),var(--accent));border-color:transparent}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  .screen{display:none;animation:fade .3s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(150deg,rgba(112,72,232,.24),rgba(92,124,250,.08));
+    border:1px solid var(--line);border-radius:22px;padding:30px 26px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;bottom:-90px;width:280px;height:280px;
+    background:radial-gradient(circle,rgba(252,196,25,.16),transparent 70%)
+  }
+  .hero h2{font-size:clamp(22px,3.8vw,32px);margin:6px 0 8px}
+  .hero p{color:var(--muted);max-width:640px;margin:0 0 4px;font-size:14.5px}
+  .hero .cefr-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{
+    background:rgba(92,124,250,.14);border:1px solid rgba(92,124,250,.35);
+    padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:700;color:#a5b4fc
+  }
+
+  /* LEVEL CARDS */
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+  .lv-card{
+    background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;
+    cursor:pointer;transition:.18s;position:relative;overflow:hidden
+  }
+  .lv-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--lc,var(--accent))}
+  .lv-card:hover{transform:translateY(-4px);border-color:var(--lc,var(--accent));box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .lv-card .badge{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.5px;
+    padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.08);margin-bottom:8px
+  }
+  .lv-card h3{margin:0 0 2px;font-size:16.5px}
+  .lv-card .sub{font-size:12px;color:var(--muted);min-height:32px}
+  .bar{height:6px;border-radius:99px;background:#0a0d17;margin-top:11px;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lc,var(--accent)),var(--accent));width:0;transition:.4s}
+  .lv-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .lv-card.locked{opacity:.5;cursor:not-allowed}
+  .lv-card.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+  .lockicon{position:absolute;top:14px;right:14px;font-size:15px}
+
+  /* AREA GRID */
+  .level-head{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:17px 20px;margin-bottom:18px
+  }
+  .level-head .big{font-size:36px}
+  .level-head h2{margin:0;font-size:20px}
+  .level-head p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .level-head .spacer{flex:1}
+  .ring{
+    --p:0;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 auto;
+    background:conic-gradient(var(--accent) calc(var(--p)*1%),#0a0d17 0)
+  }
+  .ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+  .ring b{position:relative;font-size:13.5px}
+
+  .area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
+  .area-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;
+    cursor:pointer;transition:.18s;position:relative;overflow:hidden
+  }
+  .area-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ac,var(--accent))}
+  .area-card:hover{transform:translateY(-4px);border-color:var(--ac,var(--accent));box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .area-card .aicon{font-size:29px}
+  .area-card h3{margin:8px 0 1px;font-size:16.5px}
+  .area-card .en{font-size:12px;color:var(--muted);font-style:italic}
+  .steps{display:flex;gap:5px;margin-top:11px}
+  .sdot{flex:1;height:7px;border-radius:99px;background:#0a0d17}
+  .sdot.done{background:var(--ok)}
+  .area-card .status{font-size:11.5px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
+  .area-card.locked{opacity:.55;cursor:not-allowed}
+  .area-card.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+  /* LESSON */
+  .lesson-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+  .lesson-top h2{margin:0;font-size:19px;flex:1}
+  .tabs{display:flex;gap:5px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:13px;flex-wrap:wrap}
+  .tab{
+    border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;
+    font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.15s
+  }
+  .tab.active{background:linear-gradient(145deg,var(--accent2),var(--accent));color:#fff}
+  .tab:disabled{opacity:.35;cursor:not-allowed}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 4px;font-size:16.5px}
+  .panel .hint{color:var(--muted);font-size:12.5px;margin:0 0 17px}
+
+  /* VOCAB */
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}
+  .vocab{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center;transition:.15s}
+  .vocab:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .vocab .v-emoji{font-size:26px;line-height:1}
+  .vocab .v-en{font-size:15px;font-weight:800;margin-top:6px}
+  .vocab .v-es{font-size:12px;color:var(--muted)}
+  .vocab .v-fon{font-size:11.5px;color:var(--gold);margin-top:4px;font-style:italic}
+  .spk{
+    border:0;background:rgba(92,124,250,.2);color:var(--ink);width:32px;height:32px;border-radius:50%;
+    cursor:pointer;font-size:14px;margin-top:7px;transition:.15s
+  }
+  .spk:hover{background:var(--accent);transform:scale(1.09)}
+  .spk:active{transform:scale(.93)}
+  .speaking{outline:2px solid var(--gold);animation:pulse .9s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(252,196,25,.13)}}
+
+  /* PRON */
+  .pron-list{display:grid;gap:11px}
+  .pron-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 17px;display:flex;gap:13px;align-items:flex-start;flex-wrap:wrap}
+  .pron-card .p-emoji{font-size:28px}
+  .pron-card .p-body{flex:1;min-width:180px}
+  .pron-card .p-en{font-size:18px;font-weight:800}
+  .pron-card .p-es{font-size:12.5px;color:var(--muted)}
+  .pron-card .p-fon{
+    display:inline-block;margin-top:7px;background:rgba(252,196,25,.11);color:var(--gold);
+    border:1px dashed rgba(252,196,25,.4);padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;font-style:italic
+  }
+  .pron-card .p-tip{font-size:12px;color:var(--muted);margin-top:7px;max-width:430px}
+  .pron-actions{display:flex;gap:7px;align-items:center}
+
+  /* GRAMMAR */
+  .gram-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:19px}
+  .gram-box .g-title{font-size:16px;font-weight:800;color:#a5b4fc;margin-bottom:8px}
+  .gram-box .g-rule{font-size:14px;line-height:1.7;margin-bottom:16px}
+  .ex-list{display:grid;gap:9px}
+  .ex{background:#0f1320;border-left:3px solid var(--accent);border-radius:9px;padding:11px 14px;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+  .ex .ex-en{font-weight:700;font-size:14px;flex:1;min-width:170px}
+  .ex .ex-es{font-size:12.5px;color:var(--muted);width:100%}
+
+  /* PHRASES */
+  .ph-list{display:grid;gap:9px}
+  .ph{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .ph .ph-body{flex:1;min-width:180px}
+  .ph .ph-en{font-weight:700;font-size:14.5px}
+  .ph .ph-es{font-size:12.5px;color:var(--muted)}
+  .ph .ph-fon{font-size:11.5px;color:var(--gold);font-style:italic;margin-top:2px}
+
+  /* DIALOGUE */
+  .dlg-context{background:rgba(92,124,250,.1);border:1px solid rgba(92,124,250,.3);border-radius:11px;padding:11px 14px;font-size:13px;color:#b9c5f5;margin-bottom:16px}
+  .chat{display:grid;gap:11px;margin-bottom:16px}
+  .msg{display:flex;gap:9px;align-items:flex-start;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:0 0 auto;font-weight:800}
+  .msg.them .av{background:var(--card3);color:#a5b4fc}
+  .msg.you{flex-direction:row-reverse}
+  .msg.you .av{background:linear-gradient(145deg,var(--accent2),var(--accent));color:#fff}
+  .bubble{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;max-width:78%}
+  .msg.you .bubble{background:rgba(112,72,232,.18);border-color:rgba(112,72,232,.4)}
+  .bubble .b-en{font-size:14px;font-weight:600}
+  .bubble .b-es{font-size:12px;color:var(--muted);margin-top:3px}
+  .bubble .b-spk{margin-top:6px}
+  .choices{display:grid;gap:8px;margin-top:4px}
+  .choice{
+    text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--ink);
+    padding:12px 14px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.14s
+  }
+  .choice:hover{border-color:var(--accent);transform:translateX(3px)}
+  .choice .c-en{font-size:13.5px;font-weight:700}
+  .choice .c-es{font-size:12px;color:var(--muted);margin-top:2px}
+  .choice.correct{background:var(--okbg);border-color:var(--ok)}
+  .choice.wrong{background:var(--badbg);border-color:var(--bad)}
+  .choice:disabled{cursor:default;transform:none}
+  .dlg-why{font-size:12.5px;color:#ffa8a8;margin-top:7px;font-weight:600}
+  .dlg-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+
+  /* WRITING */
+  .wcard{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:11px}
+  .wcard .wtask{font-size:14.5px;font-weight:700;margin-bottom:9px}
+  .wrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .winput{
+    flex:1;min-width:170px;background:#0a0d17;border:1px solid var(--line);color:var(--ink);
+    padding:11px 13px;border-radius:10px;font-family:inherit;font-size:14px;outline:none
+  }
+  .winput:focus{border-color:var(--accent)}
+  .winput.ok{border-color:var(--ok)}
+  .winput.bad{border-color:var(--bad)}
+  .whint{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .wres{font-size:13px;font-weight:700;margin-top:7px}
+  .wres.ok{color:#69db7c}
+  .wres.bad{color:#ff8787}
+
+  /* EXAM */
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+  .qprogress{font-size:12.5px;color:var(--muted)}
+  .qbar{height:7px;background:#0a0d17;border-radius:99px;overflow:hidden;flex:1;min-width:120px;margin-left:13px}
+  .qbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));width:0;transition:.3s}
+  .qtext{font-size:18px;font-weight:700;margin:8px 0 16px}
+  .opts{display:grid;gap:9px}
+  .opt{
+    text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--ink);
+    padding:13px 15px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14px;
+    transition:.14s;display:flex;align-items:center;gap:11px
+  }
+  .opt:hover{border-color:var(--accent);transform:translateX(3px)}
+  .opt .key{width:25px;height:25px;border-radius:7px;background:#0a0d17;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+  .opt.correct{background:var(--okbg);border-color:var(--ok)}
+  .opt.correct .key{background:var(--ok)}
+  .opt.wrong{background:var(--badbg);border-color:var(--bad)}
+  .opt.wrong .key{background:var(--bad)}
+  .opt:disabled{cursor:default;transform:none}
+  .feedback{margin-top:13px;font-size:13.5px;font-weight:600;min-height:20px}
+  .feedback.ok{color:#69db7c}
+  .feedback.bad{color:#ff8787}
+
+  /* RESULT */
+  .result{text-align:center;padding:24px 16px}
+  .result .big-emoji{font-size:58px}
+  .result h2{margin:8px 0 6px;font-size:24px}
+  .result p{color:var(--muted);margin:0 auto 18px;max-width:440px;font-size:14px}
+  .score-big{
+    font-size:48px;font-weight:900;letter-spacing:-1px;line-height:1;
+    background:linear-gradient(145deg,var(--gold),#ff922b);-webkit-background-clip:text;background-clip:text;color:transparent
+  }
+  .result-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+  /* TOAST + CONFETTI */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#0f1320;
+    border:1px solid var(--line);color:var(--ink);padding:12px 19px;border-radius:12px;
+    box-shadow:var(--shadow);font-size:13.5px;opacity:0;transition:.3s;z-index:99;max-width:90vw;text-align:center
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast.ok{border-color:var(--ok)}
+  .toast.bad{border-color:var(--bad)}
+  .confetti{position:fixed;top:-12px;width:9px;height:13px;z-index:98;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.12}}
+
+  .backlink{background:none;border:0;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;padding:6px 0;margin-bottom:7px}
+  .backlink:hover{color:var(--ink)}
+  .progress-note{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+
+  @media(max-width:560px){
+    .wrap{padding:15px 12px 70px}
+    .panel{padding:16px}
+    .lesson-top h2{font-size:16px;width:100%}
+    .hero{padding:22px 16px}
+    .qtext{font-size:16.5px}
+    .bubble{max-width:88%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div>
+        <h1>English Pro</h1>
+        <p>Curso de inglés para adultos · Niveles MCER A1 a C1</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnSound">🔊 Audio: activado</button>
+      <button class="btn ghost" id="btnReset">↺ Reiniciar</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="hero">
+      <h2>Aprende inglés con método y propósito</h2>
+      <p>Seis niveles alineados con el Marco Común Europeo de Referencia (MCER), seis áreas de la vida real
+         y un sistema de progresión que no te deja avanzar sin dominar lo anterior. Vocabulario, pronunciación,
+         gramática, frases hechas, diálogos interactivos y examen en cada módulo.</p>
+      <div class="cefr-row">
+        <span class="pill">A1 Principiante</span>
+        <span class="pill">A2 Elemental</span>
+        <span class="pill">B1 Intermedio</span>
+        <span class="pill">B1+ Intermedio Alto</span>
+        <span class="pill">B2 Avanzado</span>
+        <span class="pill">C1 Dominio</span>
+      </div>
+    </div>
+    <div class="levels" id="levelList"></div>
+    <p class="progress-note">🔒 Cada nivel se desbloquea al completar el 70% del nivel anterior.</p>
+  </section>
+
+  <!-- AREA MAP -->
+  <section id="screen-map" class="screen">
+    <button class="backlink" id="mapBack">← Volver a niveles</button>
+    <div class="level-head">
+      <div class="big" id="mapEmoji">🌱</div>
+      <div>
+        <h2 id="mapTitle">Nivel</h2>
+        <p id="mapSub">Subtítulo</p>
+      </div>
+      <div class="spacer"></div>
+      <div class="ring" id="mapRing"><b>0%</b></div>
+    </div>
+    <div class="area-grid" id="areaGrid"></div>
+  </section>
+
+  <!-- LESSON -->
+  <section id="screen-lesson" class="screen">
+    <button class="backlink" id="lessonBack">← Volver a las áreas</button>
+    <div class="lesson-top">
+      <h2 id="lessonTitle">Módulo</h2>
+      <div class="tabs" id="lessonTabs">
+        <button class="tab active" data-step="vocab">1 · Vocab</button>
+        <button class="tab" data-step="pron">2 · Pronunciación</button>
+        <button class="tab" data-step="grammar">3 · Gramática</button>
+        <button class="tab" data-step="phrases">4 · Frases</button>
+        <button class="tab" data-step="dialogue">5 · Diálogo</button>
+        <button class="tab" data-step="write">6 · Escritura</button>
+        <button class="tab" data-step="exam">7 · Examen</button>
+      </div>
+    </div>
+    <div class="panel" id="lessonPanel"></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+/* ============================================================
+   ENGLISH PRO — Motor de la aplicación
+   ============================================================ */
+(function(){
+  "use strict";
+
+  const STORE_KEY = "englishPro.v1";
+  const STEPS = ["vocab","pron","grammar","phrases","dialogue","write","exam"];
+  const STEP_LABEL = {vocab:"Vocabulario",pron:"Pronunciación",grammar:"Gramática",phrases:"Frases",dialogue:"Diálogo",write:"Escritura",exam:"Examen"};
+
+  /* ---------- Progreso ---------- */
+  let state = load();
+  function load(){
+    try{ const r = localStorage.getItem(STORE_KEY); if(r) return JSON.parse(r); }catch(e){}
+    return { progress:{}, sound:true };
+  }
+  function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+  function modProgress(lvId, arId){
+    return (state.progress[lvId] && state.progress[lvId][arId]) || {};
+  }
+  function setStep(lvId, arId, step){
+    state.progress[lvId] = state.progress[lvId] || {};
+    state.progress[lvId][arId] = state.progress[lvId][arId] || {};
+    state.progress[lvId][arId][step] = true;
+    save();
+  }
+  function modDone(lvId, area){
+    const p = modProgress(lvId, area.id);
+    // Para completar el módulo se exige el examen (que a su vez exige el resto)
+    return !!p.exam;
+  }
+  function levelStats(level){
+    let done = 0;
+    level.areas.forEach(a => { if(modDone(level.id, a)) done++; });
+    return { done, total: level.areas.length, pct: Math.round(done/level.areas.length*100) };
+  }
+  // Bloqueo dentro del nivel: primera área abierta; el resto requiere la anterior completada
+  function areaUnlocked(level, index){
+    if(index === 0) return true;
+    return modDone(level.id, level.areas[index-1]);
+  }
+  // Bloqueo entre niveles: 70% del nivel anterior
+  function levelUnlocked(index){
+    if(index === 0) return true;
+    return levelStats(COURSE.levels[index-1]).pct >= 70;
+  }
+
+  /* ---------- DOM helpers ---------- */
+  const $ = s => document.querySelector(s);
+  const el = (t,c,h) => { const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; };
+  function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  /* ---------- AUDIO ---------- */
+  let voices = [];
+  function loadVoices(){ if("speechSynthesis" in window) voices = window.speechSynthesis.getVoices() || []; }
+  if("speechSynthesis" in window){ loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+  function pickVoice(){
+    if(!voices.length) loadVoices();
+    for(const lang of ["en-GB","en-US","en-AU","en"]){
+      const v = voices.find(x => (x.lang||"").toLowerCase().startsWith(lang.toLowerCase()));
+      if(v) return v;
+    }
+    return null;
+  }
+  function speak(text, {slow=false, onDone=null, btn=null}={}){
+    if(!state.sound){ if(onDone) onDone(); return; }
+    if(!("speechSynthesis" in window)){ toast("Tu navegador no permite audio. Usa la pronunciación escrita 🔊","bad"); if(onDone)onDone(); return; }
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = pickVoice(); if(v) u.voice = v;
+      u.lang = (v && v.lang) || "en-GB";
+      u.rate = slow ? 0.6 : 0.92;
+      u.pitch = 1.0;
+      if(btn) btn.classList.add("speaking");
+      u.onend = () => { if(btn) btn.classList.remove("speaking"); if(onDone) onDone(); };
+      u.onerror = () => { if(btn) btn.classList.remove("speaking"); if(onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    }catch(e){ if(btn) btn.classList.remove("speaking"); if(onDone) onDone(); }
+  }
+  function makeSpeakBtn(text, opts={}){
+    const b = el("button","spk","🔊");
+    b.title = "Escuchar pronunciación";
+    b.addEventListener("click", e => { e.stopPropagation(); speak(text, {btn:b, ...opts}); });
+    return b;
+  }
+
+  /* ---------- Toast / confetti ---------- */
+  let toastTimer;
+  function toast(msg, kind){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.className = "toast show" + (kind ? " "+kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.className = "toast", 2800);
+  }
+  function confetti(){
+    const colors = ["#5c7cfa","#7048e8","#fcc419","#2f9e44","#e64980","#ff922b"];
+    for(let i=0;i<36;i++){
+      const c = el("div","confetti");
+      c.style.left = Math.random()*100 + "vw";
+      c.style.background = colors[i%colors.length];
+      c.style.animationDuration = (1.6+Math.random()*1.3)+"s";
+      c.style.animationDelay = (Math.random()*.4)+"s";
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 3400);
+    }
+  }
+
+  function show(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    const s = document.getElementById(id); if(s) s.classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  /* ============================================================
+     HOME
+     ============================================================ */
+  function renderHome(){
+    const list = $("#levelList"); list.innerHTML = "";
+    COURSE.levels.forEach((lv, i) => {
+      const st = levelStats(lv);
+      const unlocked = levelUnlocked(i);
+      const card = el("div","lv-card" + (unlocked ? "" : " locked"));
+      card.style.setProperty("--lc", lv.color);
+      card.innerHTML = `
+        ${unlocked ? "" : '<span class="lockicon">🔒</span>'}
+        <span class="badge" style="color:${lv.color}">${lv.cefr}</span>
+        <h3>${esc(lv.title)}</h3>
+        <div class="sub">${esc(lv.subtitle)}</div>
+        <div class="bar"><span style="width:${st.pct}%;background:linear-gradient(90deg,${lv.color},#5c7cfa)"></span></div>
+        <div class="lv-meta"><span>${st.done}/${st.total} áreas</span><span>${st.pct}%</span></div>
+      `;
+      if(unlocked) card.addEventListener("click", () => openMap(lv.id));
+      else card.addEventListener("click", () => toast("Completa el 70% del nivel anterior para desbloquear 🔒","bad"));
+      list.appendChild(card);
+    });
+  }
+
+  /* ============================================================
+     MAPA DE ÁREAS
+     ============================================================ */
+  let currentLevel = null;
+  function openMap(lvId){
+    const lv = COURSE.levels.find(l => l.id === lvId); if(!lv) return;
+    currentLevel = lv;
+    const st = levelStats(lv);
+    $("#mapEmoji").textContent = lv.icon;
+    $("#mapTitle").textContent = `${lv.cefr} · ${lv.title}`;
+    $("#mapSub").textContent = lv.subtitle;
+    const ring = $("#mapRing");
+    ring.style.setProperty("--p", st.pct);
+    ring.querySelector("b").textContent = st.pct + "%";
+
+    const grid = $("#areaGrid"); grid.innerHTML = "";
+    lv.areas.forEach((area, idx) => {
+      const unlocked = areaUnlocked(lv, idx);
+      const p = modProgress(lv.id, area.id);
+      const doneCount = STEPS.filter(k => p[k]).length;
+      const card = el("div","area-card" + (unlocked ? "" : " locked"));
+      card.style.setProperty("--ac", area.color);
+      const dots = STEPS.map(k => `<div class="sdot${p[k] ? " done" : ""}"></div>`).join("");
+      let statusTxt = "Empezar";
+      if(doneCount === STEPS.length) statusTxt = "✅ Completado";
+      else if(doneCount > 0) statusTxt = "Continuar";
+      card.innerHTML = `
+        ${unlocked ? "" : '<span class="lockicon">🔒</span>'}
+        <div class="aicon">${area.icon}</div>
+        <h3>${esc(area.area)}</h3>
+        <div class="en">${esc(area.areaEn)}</div>
+        <div class="steps">${dots}</div>
+        <div class="status"><span>${statusTxt}</span><span>${doneCount}/${STEPS.length}</span></div>
+      `;
+      if(unlocked) card.addEventListener("click", () => openLesson(lv.id, area.id));
+      else card.addEventListener("click", () => toast("Completa el área anterior para desbloquear 🔒","bad"));
+      grid.appendChild(card);
+    });
+    show("screen-map");
+  }
+
+  /* ============================================================
+     LECCIÓN
+     ============================================================ */
+  let currentArea = null, currentStep = "vocab";
+
+  function openLesson(lvId, areaId, step){
+    const lv = COURSE.levels.find(l => l.id === lvId);
+    const area = lv.areas.find(a => a.id === areaId);
+    currentLevel = lv; currentArea = area;
+    $("#lessonTitle").textContent = `${area.icon} ${area.area} · ${area.areaEn} (${lv.cefr})`;
+    setStepActive(step || "vocab");
+    show("screen-lesson");
+  }
+
+  function setStepActive(step){
+    currentStep = step;
+    document.querySelectorAll("#lessonTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.step === step));
+    renderStep(step);
+  }
+
+  $("#lessonTabs").addEventListener("click", e => {
+    const t = e.target.closest(".tab"); if(!t || t.disabled) return;
+    if(t.dataset.step === "exam"){
+      const p = modProgress(currentLevel.id, currentArea.id);
+      const missing = ["vocab","pron","grammar","phrases","dialogue","write"].filter(k => !p[k]);
+      if(missing.length){
+        toast("Completa primero: " + missing.map(k=>STEP_LABEL[k]).join(", ") + " 🔒","bad");
+        return;
+      }
+    }
+    setStepActive(t.dataset.step);
+  });
+
+  function renderStep(step){
+    const panel = $("#lessonPanel"); panel.innerHTML = "";
+    ({vocab:renderVocab,pron:renderPron,grammar:renderGrammar,phrases:renderPhrases,
+      dialogue:renderDialogue,write:renderWrite,exam:renderExam})[step](panel);
+  }
+
+  function nextBtn(panel, label, fromStep, toStep){
+    const wrap = el("div","result-actions");
+    const b = el("button","btn primary", label);
+    b.addEventListener("click", () => { setStep(currentLevel.id, currentArea.id, fromStep); setStepActive(toStep); });
+    wrap.appendChild(b); panel.appendChild(wrap);
+  }
+
+  /* --- 1 VOCAB --- */
+  function renderVocab(panel){
+    panel.appendChild(el("h3",null,"📚 Vocabulario"));
+    panel.appendChild(el("p","hint", esc(currentArea.intro) + " Toca 🔊 para escuchar. La pronunciación escrita en español aparece bajo cada palabra."));
+    const grid = el("div","vocab-grid");
+    currentArea.vocab.forEach(v => {
+      const c = el("div","vocab");
+      c.innerHTML = `<div class="v-emoji">${v.emoji||"🔤"}</div>
+        <div class="v-en">${esc(v.en)}</div>
+        <div class="v-es">${esc(v.es)}</div>
+        <div class="v-fon">/ ${esc(v.fon)} /</div>`;
+      c.appendChild(makeSpeakBtn(v.en));
+      grid.appendChild(c);
+    });
+    panel.appendChild(grid);
+    nextBtn(panel, "Escuchado → Pronunciación ▶", "vocab", "pron");
+  }
+
+  /* --- 2 PRON --- */
+  function renderPron(panel){
+    panel.appendChild(el("h3",null,"🗣️ Pronunciación"));
+    panel.appendChild(el("p","hint","Escucha la palabra y su versión lenta. Repite en voz alta prestando atención a la sílaba acentuada (en MAYÚSCULAS)."));
+    const list = el("div","pron-list");
+    currentArea.pron.forEach(p => {
+      const c = el("div","pron-card");
+      const body = el("div","p-body");
+      body.innerHTML = `<div class="p-en">${esc(p.en)}</div>
+        <div class="p-es">${esc(p.es)}</div>
+        <span class="p-fon">Se dice: ${esc(p.fon)}</span>
+        <div class="p-tip">💡 ${esc(p.tip||"")}</div>`;
+      const acts = el("div","pron-actions");
+      acts.appendChild(makeSpeakBtn(p.en));
+      const slow = el("button","btn sm","🐢 Lento");
+      slow.addEventListener("click", () => speak(p.en,{slow:true,btn:slow}));
+      acts.appendChild(slow);
+      c.appendChild(el("div","p-emoji", p.emoji||"🔊"));
+      c.appendChild(body); c.appendChild(acts);
+      list.appendChild(c);
+    });
+    panel.appendChild(list);
+    nextBtn(panel, "Practicado → Gramática ▶", "pron", "grammar");
+  }
+
+  /* --- 3 GRAMMAR --- */
+  function renderGrammar(panel){
+    panel.appendChild(el("h3",null,"📐 Gramática"));
+    panel.appendChild(el("p","hint","La regla explicada en español y ejemplos de uso real."));
+    const g = currentArea.grammar;
+    const box = el("div","gram-box");
+    box.innerHTML = `<div class="g-title">${esc(g.title)}</div>
+      <div class="g-rule">${esc(g.rule)}</div>`;
+    const exList = el("div","ex-list");
+    g.examples.forEach(x => {
+      const ex = el("div","ex");
+      ex.innerHTML = `<div class="ex-en">${esc(x.en)}</div>`;
+      ex.appendChild(makeSpeakBtn(x.en));
+      ex.appendChild(el("div","ex-es", esc(x.es)));
+      exList.appendChild(ex);
+    });
+    box.appendChild(exList);
+    panel.appendChild(box);
+    nextBtn(panel, "Entendido → Frases ▶", "grammar", "phrases");
+  }
+
+  /* --- 4 PHRASES --- */
+  function renderPhrases(panel){
+    panel.appendChild(el("h3",null,"💬 Frases hechas"));
+    panel.appendChild(el("p","hint","Expresiones listas para usar. Escúchalas y memorízalas."));
+    const list = el("div","ph-list");
+    currentArea.phrases.forEach(p => {
+      const c = el("div","ph");
+      const body = el("div","ph-body");
+      body.innerHTML = `<div class="ph-en">${esc(p.en)}</div>
+        <div class="ph-es">${esc(p.es)}</div>
+        <div class="ph-fon">/ ${esc(p.fon)} /</div>`;
+      c.appendChild(body);
+      c.appendChild(makeSpeakBtn(p.en));
+      list.appendChild(c);
+    });
+    panel.appendChild(list);
+    nextBtn(panel, "Aprendidas → Diálogo ▶", "phrases", "dialogue");
+  }
+
+  /* --- 5 DIALOGUE (role-play interactivo) --- */
+  function renderDialogue(panel){
+    const d = currentArea.dialogue;
+    panel.appendChild(el("h3",null,"🎭 Diálogo interactivo"));
+    panel.appendChild(el("p","hint","Elige la respuesta adecuada en cada turno. Si te equivocas, te explicamos por qué."));
+    panel.appendChild(el("div","dlg-context","📍 " + esc(d.context)));
+
+    const chat = el("div","chat");
+    const actions = el("div","dlg-actions");
+    panel.appendChild(chat); panel.appendChild(actions);
+
+    let li = 0;
+    let mistakes = 0;
+    const finished = el("div");
+
+    function addBubble(speaker, textEn, textEs, isYou){
+      const m = el("div","msg " + (isYou ? "you" : "them"));
+      const av = el("div","av", isYou ? "TÚ" : speaker.slice(0,2).toUpperCase());
+      const b = el("div","bubble");
+      b.innerHTML = `<div class="b-en">${esc(textEn)}</div><div class="b-es">${esc(textEs)}</div>`;
+      const spk = makeSpeakBtn(textEn); spk.classList.add("b-spk");
+      b.appendChild(spk);
+      m.appendChild(av); m.appendChild(b);
+      chat.appendChild(m);
+      chat.scrollIntoView({block:"nearest",behavior:"smooth"});
+      speak(textEn);
+    }
+
+    function step(){
+      actions.innerHTML = "";
+      if(li >= d.lines.length){ finish(); return; }
+      const line = d.lines[li];
+
+      if(line.choices){
+        // turno del usuario
+        const wrap = el("div","choices");
+        line.choices.forEach(ch => {
+          const btn = el("button","choice");
+          btn.innerHTML = `<div class="c-en">${esc(ch.en)}</div><div class="c-es">${esc(ch.es)}</div>`;
+          btn.addEventListener("click", () => {
+            wrap.querySelectorAll(".choice").forEach(b => b.disabled = true);
+            if(ch.ok){
+              btn.classList.add("correct");
+              addBubble("You", ch.en, ch.es, true);
+              li++;
+              setTimeout(step, 500);
+            }else{
+              btn.classList.add("wrong");
+              mistakes++;
+              const why = el("div","dlg-why","❌ " + esc(ch.why||"No es la respuesta adecuada."));
+              btn.appendChild(why);
+              // permitir reintentar
+              setTimeout(() => {
+                wrap.querySelectorAll(".choice").forEach(b => { if(!b.classList.contains("wrong")) b.disabled = false; });
+              }, 900);
+            }
+          });
+          wrap.appendChild(btn);
+        });
+        actions.appendChild(wrap);
+      }else{
+        addBubble(line.speaker, line.en, line.es, false);
+        li++;
+        setTimeout(step, 1100);
+      }
+    }
+
+    function finish(){
+      actions.innerHTML = "";
+      const res = el("div","result");
+      const perfect = mistakes === 0;
+      res.innerHTML = `<div class="big-emoji">${perfect ? "🌟" : "✅"}</div>
+        <h2>${perfect ? "¡Diálogo perfecto!" : "¡Diálogo completado!"}</h2>
+        <p>${perfect ? "Respondiste todo correctamente a la primera." : `Cometiste ${mistakes} error(es). Repítelo para dominarlo.`}</p>`;
+      const acts = el("div","result-actions");
+      const again = el("button","btn","🔁 Repetir diálogo");
+      again.addEventListener("click", () => { panel.innerHTML=""; renderDialogue(panel); });
+      acts.appendChild(again);
+      const go = el("button","btn primary","Continuar → Escritura ▶");
+      go.addEventListener("click", () => { setStep(currentLevel.id, currentArea.id, "dialogue"); setStepActive("write"); });
+      acts.appendChild(go);
+      res.appendChild(acts);
+      actions.appendChild(res);
+      setStep(currentLevel.id, currentArea.id, "dialogue");
+      if(perfect) confetti();
+    }
+
+    step();
+  }
+
+  /* --- 6 WRITE --- */
+  function renderWrite(panel){
+    panel.appendChild(el("h3",null,"✍️ Escritura"));
+    panel.appendChild(el("p","hint","Escribe la palabra o forma verbal correcta en inglés. Pulsa Revisar o Enter."));
+    const cards = currentArea.writing || [];
+    let correctCount = 0;
+
+    cards.forEach((w,i) => {
+      const card = el("div","wcard");
+      card.innerHTML = `<div class="wtask">${i+1}. ${esc(w.task)}</div>`;
+      const row = el("div","wrow");
+      const input = el("input","winput"); input.type="text"; input.placeholder="Escribe en inglés…"; input.autocomplete="off"; input.spellcheck=false;
+      const check = el("button","btn","Revisar");
+      const res = el("div","wres");
+      row.appendChild(input); row.appendChild(check);
+      card.appendChild(row);
+      card.appendChild(el("div","whint","💡 Pista: " + esc(w.hint||"")));
+      card.appendChild(res);
+      let solved = false;
+      const verify = () => {
+        const val = input.value.trim().toLowerCase().replace(/\s+/g," ");
+        const ok = w.answer.some(a => a.toLowerCase() === val);
+        if(ok){
+          if(!solved){ solved = true; correctCount++; }
+          input.classList.add("ok"); input.classList.remove("bad");
+          res.className = "wres ok"; res.textContent = "✅ ¡Correcto!";
+          speak(w.answer[0]);
+        }else{
+          input.classList.add("bad"); input.classList.remove("ok");
+          res.className = "wres bad"; res.textContent = "❌ Inténtalo otra vez.";
+        }
+      };
+      check.addEventListener("click", verify);
+      input.addEventListener("keydown", e => { if(e.key === "Enter") verify(); });
+      panel.appendChild(card);
+    });
+
+    const bar = el("div","result-actions");
+    const b = el("button","btn primary","Terminar → Examen ▶");
+    b.addEventListener("click", () => {
+      if(correctCount < cards.length){ toast(`Te faltan ${cards.length-correctCount} respuesta(s) ✍️`,"bad"); return; }
+      setStep(currentLevel.id, currentArea.id, "write");
+      setStepActive("exam");
+    });
+    bar.appendChild(b); panel.appendChild(bar);
+  }
+
+  /* --- 7 EXAM --- */
+  function renderExam(panel){
+    const quiz = currentArea.quiz || [];
+    const needed = Math.ceil(quiz.length * PASS_SCORE.quiz);
+    let idx = 0, score = 0, answered = false;
+
+    panel.appendChild(el("h3",null,"📝 Examen del módulo"));
+    panel.appendChild(el("p","hint",`Necesitas ${needed} de ${quiz.length} respuestas correctas (${Math.round(PASS_SCORE.quiz*100)}%) para aprobar y desbloquear el siguiente módulo.`));
+
+    const head = el("div","qhead");
+    const counter = el("div","qprogress");
+    const barWrap = el("div","qbar"); const barFill = el("span"); barWrap.appendChild(barFill);
+    head.appendChild(counter); head.appendChild(barWrap);
+    panel.appendChild(head);
+    const qbox = el("div"); panel.appendChild(qbox);
+
+    function draw(){
+      answered = false;
+      counter.textContent = `Pregunta ${idx+1} de ${quiz.length}`;
+      barFill.style.width = (idx/quiz.length*100) + "%";
+      qbox.innerHTML = "";
+      const q = quiz[idx];
+      qbox.appendChild(el("div","qtext", esc(q.q)));
+      const opts = el("div","opts");
+      q.opts.forEach((o,i) => {
+        const b = el("button","opt");
+        b.innerHTML = `<span class="key">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span>`;
+        b.addEventListener("click", () => choose(i, b, opts));
+        opts.appendChild(b);
+      });
+      qbox.appendChild(opts);
+      const fb = el("div","feedback"); fb.id = "fb"; qbox.appendChild(fb);
+    }
+
+    function choose(i, btn, optsWrap){
+      if(answered) return; answered = true;
+      const q = quiz[idx];
+      const all = optsWrap.querySelectorAll(".opt");
+      all.forEach(b => b.disabled = true);
+      const fb = qbox.querySelector("#fb");
+      if(i === q.a){
+        score++; btn.classList.add("correct");
+        fb.className = "feedback ok"; fb.textContent = "✅ ¡Correcto!";
+        speak(q.opts[q.a]);
+      }else{
+        btn.classList.add("wrong"); all[q.a].classList.add("correct");
+        fb.className = "feedback bad"; fb.textContent = "❌ La respuesta correcta es: " + q.opts[q.a];
+      }
+      setTimeout(() => { idx++; if(idx < quiz.length) draw(); else finish(); }, 1150);
+    }
+
+    function finish(){
+      barFill.style.width = "100%";
+      qbox.innerHTML = "";
+      const passed = score >= needed;
+      const res = el("div","result");
+      res.innerHTML = `<div class="big-emoji">${passed ? "🎉" : "😅"}</div>
+        <div class="score-big">${score}/${quiz.length}</div>
+        <h2>${passed ? "¡Examen aprobado!" : "Casi lo logras"}</h2>
+        <p>${passed ? "Has desbloqueado el siguiente módulo. ¡Buen trabajo!" : `Necesitas ${needed} aciertos. Repasa el vocabulario y vuelve a intentarlo.`}</p>`;
+      const acts = el("div","result-actions");
+      if(passed){
+        setStep(currentLevel.id, currentArea.id, "exam");
+        const next = el("button","btn primary","Siguiente área →");
+        next.addEventListener("click", () => {
+          const i = currentLevel.areas.findIndex(a => a.id === currentArea.id);
+          const na = currentLevel.areas[i+1];
+          if(na) openLesson(currentLevel.id, na.id);
+          else { toast("¡Completaste todas las áreas de este nivel! 🏆","ok"); openMap(currentLevel.id); }
+        });
+        acts.appendChild(next);
+        confetti();
+      }else{
+        const retry = el("button","btn primary","🔁 Repetir examen");
+        retry.addEventListener("click", () => renderExam(panel));
+        acts.appendChild(retry);
+      }
+      const back = el("button","btn","Volver a las áreas");
+      back.addEventListener("click", () => openMap(currentLevel.id));
+      acts.appendChild(back);
+      res.appendChild(acts);
+      qbox.appendChild(res);
+      renderHome();
+    }
+
+    draw();
+  }
+
+  /* ---------- EVENTOS ---------- */
+  $("#mapBack").addEventListener("click", () => { renderHome(); show("screen-home"); });
+  $("#lessonBack").addEventListener("click", () => openMap(currentLevel.id));
+
+  $("#btnSound").addEventListener("click", () => {
+    state.sound = !state.sound; save();
+    $("#btnSound").textContent = state.sound ? "🔊 Audio: activado" : "🔇 Audio: silenciado";
+    if(!state.sound && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    toast(state.sound ? "Audio activado" : "Audio silenciado");
+  });
+  $("#btnReset").addEventListener("click", () => {
+    if(confirm("¿Borrar todo tu progreso y empezar de nuevo?")){
+      state = { progress:{}, sound:true }; save();
+      renderHome(); show("screen-home");
+      $("#btnSound").textContent = "🔊 Audio: activado";
+      toast("Progreso reiniciado");
+    }
+  });
+
+  /* ---------- INIT ---------- */
+  $("#btnSound").textContent = state.sound ? "🔊 Audio: activado" : "🔇 Audio: silenciado";
+  renderHome();
+
+  document.addEventListener("click", function warm(){
+    if("speechSynthesis" in window){ try{ const u=new SpeechSynthesisUtterance(" "); u.volume=0; window.speechSynthesis.speak(u); }catch(e){} }
+    document.removeEventListener("click", warm);
+  }, {once:true});
+
+})();
+</script>
+</body>
+</html>
